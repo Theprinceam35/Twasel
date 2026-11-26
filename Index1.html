@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>دليل الفحص المبدئي للتوحد عند الأطفال</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f2f7f8;--card:#fff;--ink:#14303a;--mut:#5b747c;--ac:#1f6f7a;--soft:#dcecee;--line:#cfe0e3;--warn:#b4572f;--ok:#2d7a4f;--mid:#9a7414;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1b1f;--card:#172a30;--ink:#e6f1f3;--mut:#93aeb5;--ac:#5cc0cd;--soft:#1e3840;--line:#2b4650;--warn:#f0956a;--ok:#6fd09a;--mid:#e0b848}}
+:root[data-theme="dark"]{--bg:#0f1b1f;--card:#172a30;--ink:#e6f1f3;--mut:#93aeb5;--ac:#5cc0cd;--soft:#1e3840;--line:#2b4650;--warn:#f0956a;--ok:#6fd09a;--mid:#e0b848}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Cairo,Tahoma,Arial,sans-serif;line-height:1.8;font-size:16px}
+header{padding:22px 16px 14px;max-width:760px;margin:auto}
+h1{margin:0;font-size:1.6rem;font-weight:800}
+header p{margin:4px 0 0;color:var(--mut);font-size:.95rem}
+nav{position:sticky;top:0;background:var(--bg);z-index:5;padding:8px 12px;display:flex;gap:6px;overflow-x:auto;max-width:760px;margin:auto;border-bottom:1px solid var(--line)}
+nav button{flex:0 0 auto;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:8px 14px;border-radius:20px;font:inherit;font-size:.9rem;cursor:pointer}
+nav button.on{background:var(--ac);color:var(--bg);border-color:var(--ac);font-weight:600}
+main{max-width:760px;margin:auto;padding:14px 14px 40px}
+section{display:none}section.on{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:12px}
+.note{background:var(--soft);border-radius:12px;padding:12px 14px;font-size:.9rem;margin-bottom:12px}
+h2{font-size:1.2rem;margin:0 0 8px}
+h3{font-size:1.02rem;margin:0 0 4px;color:var(--ac)}
+label{display:block;font-weight:600;margin:8px 0 2px}
+input{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;font:inherit;background:var(--bg);color:var(--ink)}
+.btn{background:var(--ac);color:var(--bg);border:0;border-radius:12px;padding:12px 20px;font:inherit;font-weight:600;cursor:pointer;margin-top:12px}
+.btn.g{background:transparent;color:var(--ac);border:1px solid var(--ac)}
+.q{padding:12px 0;border-bottom:1px solid var(--line)}
+.q:last-child{border:0}
+.q p{margin:0 0 8px}
+.opts{display:flex;gap:6px}
+.opts button{flex:1;padding:8px 4px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;font:inherit;font-size:.85rem;cursor:pointer}
+.opts button.on{background:var(--ac);color:var(--bg);border-color:var(--ac);font-weight:600}
+.bar{height:12px;border-radius:8px;background:var(--soft);overflow:hidden;margin:8px 0}
+.bar i{display:block;height:100%}
+ul{margin:4px 0 0;padding-inline-start:20px}
+li{margin:3px 0}
+details{border:1px solid var(--line);border-radius:12px;background:var(--card);padding:10px 14px;margin-bottom:8px}
+summary{cursor:pointer;font-weight:600}
+.rec{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 0;border-bottom:1px solid var(--line)}
+.rec:last-child{border:0}
+.tag{font-size:.8rem;padding:2px 10px;border-radius:12px;background:var(--soft)}
+.sm{font-size:.85rem;color:var(--mut)}
+</style>
+</head>
+<body>
+<header>
+<h1>دليل الفحص المبدئي للتوحد</h1>
+<p>استبيان للأهل والمربين، مع معلومات وإرشادات للتعامل مع الطفل</p>
+</header>
+<nav id="nav"></nav>
+<main>
+
+<section id="s-test">
+<div class="note">هذا الاستبيان أداة فحص مبدئي لمساعدة الأهل على ملاحظة السلوك، وليس تشخيصاً طبياً. التشخيص يتم فقط عبر فريق مختص (طبيب أطفال نمائي أو طبيب نفسي للأطفال).</div>
+<div id="form" class="card">
+<h2>بيانات الطفل</h2>
+<label for="nm">اسم الطفل</label>
+<input id="nm" placeholder="الاسم" autocomplete="off">
+<label for="ag">العمر بالسنوات (من 1.5 إلى 12، مثل 2.5)</label>
+<input id="ag" type="number" step="0.5" min="1.5" max="12" inputmode="decimal">
+<p id="err" class="sm" style="color:var(--warn);margin:6px 0 0"></p>
+<button class="btn" id="start">ابدأ الاستبيان</button>
+</div>
+<div id="qs" class="card" style="display:none"></div>
+<div id="res" style="display:none"></div>
+</section>
+
+<section id="s-signs"></section>
+<section id="s-care"></section>
+<section id="s-tx"></section>
+<section id="s-doc"></section>
+
+<section id="s-rec">
+<div class="card"><h2>سجل الفحوصات</h2><div id="list"></div></div>
+<p class="sm">يُحفظ السجل على هذا الجهاز فقط إن كان المتصفح يسمح بذلك.</p>
+</section>
+
+</main>
+<script>
+var TABS=[["test","الفحص"],["signs","العلامات المبكرة"],["care","التعامل مع الطفل"],["tx","العلاج والتدخلات"],["doc","متى أراجع الطبيب"],["rec","السجل"]];
+var OPT=["غالباً","أحياناً","نادراً أو أبداً"];
+/* n:true يعني أن تكرار السلوك هو المقلق */
+var Q=[
+["1.5 – 3 سنوات",[
+["يلتفت عندما تناديه باسمه",0],["ينظر إلى عينيك أثناء اللعب أو الحديث",0],["يشير بإصبعه ليطلب شيئاً",0],["يشير ليريك شيئاً أعجبه",0],["يقلد حركاتك أو تعابير وجهك",0],["يلعب لعباً تمثيلياً، مثل إطعام دمية",0],["يصف الألعاب في صف طويل أو يدير العجلات مراراً",1],["ينزعج بشدة من أصوات أو ملمس عادي",1],["تأخر كلامه أو فقد كلمات كان يقولها",1],["يرفرف بيديه أو يهز جسمه بشكل متكرر",1]]],
+["3 – 6 سنوات",[
+["يلعب مع الأطفال الآخرين ويتفاعل معهم",0],["يستخدم جملاً مفهومة ليتواصل",0],["يتبادل الحديث معك بالسؤال والجواب",0],["يشاركك فرحه واهتماماته",0],["يلاحظ مشاعر الآخرين، كأن يواسي من يبكي",0],["يكرر عبارات أو كلمات بلا علاقة بالموقف",1],["ينزعج بشدة عند تغيير الروتين",1],["اهتمامه محصور بموضوع واحد أو بجزء من الأشياء، كالعجلات",1],["يتجنب النظر في العينين أو لا يتجاوب مع النداء",1]]],
+["6 – 12 سنة",[
+["يكوّن صداقات ويحافظ عليها",0],["يفهم المزاح والكلام غير المباشر",0],["يراعي دوره في الحديث والمسافة بين الناس",0],["نبرة صوته وتعبيراته مناسبة للموقف",0],["يتكيف مع تغيير الجدول أو المكان",0],["يتحدث طويلاً عن اهتمامه دون ملاحظة ملل الآخرين",1],["حساسيته شديدة للأصوات أو الإضاءة أو الملمس",1],["يكرر حركات أو طقوساً ويغضب إن قوطع",1],["يفضل اللعب منفرداً دائماً ويجد صعوبة في الصداقة",1]]]
+];
+var INFO=[
+["التواصل الاجتماعي",["قلة التواصل البصري أو تجنبه","عدم الالتفات عند سماع اسمه رغم سلامة السمع","ضعف مشاركة الاهتمام: لا يشير ولا يريك ما يعجبه","صعوبة فهم مشاعر الآخرين أو التعبير عن مشاعره","تفضيل اللعب وحيداً وقلة اللعب التخيلي"]],
+["اللغة والكلام",["تأخر الكلام أو فقدان كلمات سبق اكتسابها","ترديد ما يسمع حرفياً دون قصد التواصل","نبرة صوت رتيبة أو غير معتادة","صعوبة بدء المحادثة أو الاستمرار فيها","فهم الكلام بشكل حرفي"]],
+["السلوك والاهتمامات",["حركات متكررة كالرفرفة أو الدوران أو الهز","التمسك الشديد بالروتين وصعوبة التغيير","اهتمام مفرط بجزء من اللعبة أو موضوع واحد","اصطفاف الأشياء بترتيب معين"]],
+["الحواس",["حساسية عالية للأصوات أو الأضواء أو الملمس أو الطعم","أو قلة إحساس بالألم أو الحرارة","البحث عن مثيرات حسية كالدوران أو الشم أو اللمس"]],
+["ملاحظات مهمة",["التوحد طيف واسع: تختلف شدته وأعراضه من طفل لآخر","وجود بعض العلامات لا يعني التوحد، فقد تكون لأسباب أخرى كضعف السمع أو تأخر النمو العام","البنات قد تظهر عليهن الأعراض بشكل أخف فيتأخر اكتشافهن","التدخل المبكر قبل سن الثالثة يحسن النتائج كثيراً","لا علاقة للتوحد بأسلوب التربية ولا باللقاحات"]]
+];
+var CARE=[
+["التواصل",["انزل إلى مستوى عينيه وخاطبه بجمل قصيرة وواضحة","استخدم الصور والإشارات مع الكلمات","أعطه وقتاً كافياً ليفهم ويرد قبل أن تعيد الكلام","سمِّ الأشياء والمشاعر أمامه: هذا غضب، هذه فرحة","احتفل بأي محاولة تواصل مهما كانت صغيرة"]],
+["الروتين والبيئة",["ثبّت جدولاً يومياً بصرياً بالصور","أخبره مسبقاً بأي تغيير محتمل وجهزه له","جهز مكاناً هادئاً يلجأ إليه عند الازدحام","قلل الضجيج والإضاءة القوية قدر الإمكان"]],
+["السلوك والانفعال",["ابحث عن سبب السلوك: ألم، جوع، حساسية، رغبة في الهروب","ابق هادئاً أثناء نوبة الغضب وتأكد من سلامته ولا تعاقبه","عزز السلوك الجيد بالمديح والمكافأة فوراً","قدّم خيارين فقط بدل الأسئلة المفتوحة","علمه بديلاً مقبولاً للتعبير، كبطاقة صورة أو إشارة"]],
+["المهارات والمدرسة",["قسّم المهمة إلى خطوات صغيرة وعلمه خطوة خطوة","ابنِ على اهتماماته لتعليمه وتحفيزه","تعاون مع المعلمة وزودها بما ينفعه","اللعب المنظم مع طفل واحد أفضل من مجموعة كبيرة في البداية"]],
+["الأسرة",["تقبل الطفل كما هو واحتفل بنقاط قوته","اعتنِ بنفسك وبراحتك، فالإنهاك يؤثر على الطفل","انضم إلى مجموعة دعم أهالي أطفال من الطيف","وزع الأدوار بين أفراد الأسرة ولا تحمّل نفسك وحدك"]]
+];
+var DOC=[
+["علامات تستدعي مراجعة الطبيب بلا انتظار",["لا يناغي أو يصدر أصواتاً حتى عمر 12 شهراً","لا يشير أو يلوّح أو يمسك الأشياء حتى 12 شهراً","لا ينطق كلمات مفردة حتى 16 شهراً","لا يقول عبارة من كلمتين مفيدتين حتى 24 شهراً","فقدان أي مهارة لغوية أو اجتماعية كان قد اكتسبها في أي عمر"]],
+["مع من تتواصل؟",["طبيب الأطفال لإجراء فحص النمو وفحص السمع","طبيب أطفال نمائي أو طبيب نفسي للأطفال للتشخيص","أخصائي نطق ولغة لتقييم الكلام والتواصل","أخصائي علاج وظيفي لمشاكل الحواس والمهارات الحركية","أخصائي سلوكي أو تربية خاصة لبناء برنامج تدخل"]],
+["حضّر قبل الموعد",["اكتب الملاحظات بالأمثلة ومتى بدأت","صوّر مقاطع قصيرة للسلوك المقلق","أحضر سجل التطعيمات والتقارير السابقة","جهز أسئلتك للطبيب مسبقاً"]]
+];
+var bandIdx=0,ans=[],cur={};
+var DOM=[["s","s","c","s","s","s","r","n","c","r"],["s","c","c","s","s","c","r","r","s"],["s","c","s","c","r","r","n","r","s"]];
+var DL={s:"التفاعل الاجتماعي",c:"التواصل واللغة",r:"الروتين والسلوك المتكرر",n:"الحساسية الحسية"};
+var TX=[
+["التدخلات المبنية على الأدلة",["برنامج دنفر للتدخل المبكر ESDM: للأعمار 1–4 سنوات، يعتمد على اللعب والعلاقة مع الطفل","تحليل السلوك التطبيقي ABA: يقسّم المهارات إلى خطوات ويعزز النجاح، ويفضل أن يكون لطيفاً ومبنياً على اللعب","علاج النطق واللغة: لتنمية الكلام والفهم والتواصل الوظيفي","العلاج الوظيفي والتكامل الحسي: للحساسية الحسية والمهارات الحركية والاعتماد على النفس","نظام التواصل بتبادل الصور PECS أو الإشارات: لمن لا يتكلم أو كلامه محدود، ولا يمنع تعلم الكلام","برنامج TEACH: بيئة منظمة وجداول بصرية، ينفع في الروتين والتحول بين الأنشطة","العلاج باللعب والعلاقة Floortime: يتبع اهتمام الطفل لبناء التواصل والتفاعل","تدريب المهارات الاجتماعية: للأطفال الأكبر وذوي اللغة الجيدة","العلاج المعرفي السلوكي CBT: للقلق عند الأطفال الأكبر وذوي اللغة الجيدة"]],
+["كيف يُدار البرنامج",["يضعه فريق مختص بعد التقييم، وتُكتب أهداف قابلة للقياس وتراجع كل 3 أشهر","الشدة والساعات تحددها حالة الطفل وعمره، والتبكير أهم من كثرة الساعات","تدريب الأهل ركن أساسي: تكرار المهارات في البيت أقوى من الجلسات وحدها","التنسيق بين المعالجين والمدرسة والأهل على أهداف موحدة"]],
+["الأدوية",["لا يوجد دواء يعالج التوحد نفسه","قد يصف الطبيب دواءً لأعراض مصاحبة: فرط الحركة، القلق، اضطراب النوم، العدوانية وإيذاء النفس","لا تعطِ الطفل أي دواء أو مكمل دون إشراف الطبيب"]],
+["حالات مصاحبة تُفحص",["السمع والنظر","اضطرابات النوم","مشاكل الجهاز الهضمي والإمساك","الصرع (يظهر عند بعض الأطفال)","القلق وفرط الحركة وتشتت الانتباه","صعوبات التعلم"]],
+["تحذيرات",["لا يوجد علاج شافٍ تماماً، والهدف تنمية المهارات وتحسين جودة الحياة","احذر ممن يعد بالشفاء السريع أو يبيع علاجاً معجزاً","تجنب علاجات غير مثبتة مثل إزالة المعادن الثقيلة أو الحقن أو الحميات الصارمة دون سبب طبي","اسأل دائماً عن مؤهل المعالج وعن الدليل العلمي للطريقة"]]
+];
+function pc(x){return x[1]?Math.round(100*x[0]/x[1]):0}
+function profile(p,D){var s=pc(D.s),c=pc(D.c),r=pc(D.r),n=pc(D.n),lv,t,d,pl;
+ if(p<25)return{t:"لا يظهر نمط واضح",d:"النتيجة لا تشير إلى نمط توحدي محدد. تابع نمو الطفل.",lv:"",pl:["متابعة النمو دورياً مع طبيب الأطفال","اللعب والحديث اليومي مع الطفل لتنمية التواصل"]};
+ lv=p<50?"المستوى الأقرب: 1 (يحتاج دعماً)":(p<70?"المستوى الأقرب: 2 (يحتاج دعماً كبيراً)":"المستوى الأقرب: 3 (يحتاج دعماً كبيراً جداً)");
+ if(c>=50&&s>=50){t="توحد مع تأخر واضح في اللغة والتواصل";d="تظهر صعوبة في الكلام والتواصل الاجتماعي معاً.";pl=["علاج النطق واللغة بشكل مكثف","برنامج تدخل مبكر (ESDM أو ABA اللعبي)","نظام تواصل بالصور PECS أو الإشارات","علاج وظيفي ودعم حسي","تدريب الأهل على اللعب والتواصل اليومي"]}
+ else if(c<34&&(s>=34||r>=34)){t="توحد عالي الأداء (يشبه ما كان يسمى متلازمة أسبرجر)";d="اللغة جيدة نسبياً مع صعوبة في الفهم الاجتماعي والمرونة.";pl=["تدريب المهارات الاجتماعية","العلاج المعرفي السلوكي عند وجود قلق (للأكبر سناً)","دعم مدرسي وتعاون مع المعلمة","تعليم فهم المشاعر والكلام غير المباشر"]}
+ else if((r>=34||n>=34)&&s<50&&c<50){t="نمط سلوكي حسي: روتين وحساسية";d="يغلب التمسك بالروتين والسلوك المتكرر والحساسية الحسية.";pl=["علاج وظيفي وتكامل حسي","جداول بصرية وبيئة منظمة (TEACCH)","تدريب تدريجي على تقبل التغيير","ركن هادئ وتعديل البيئة المنزلية"]}
+ else{t="نمط مختلط";d="المؤشرات موزعة على أكثر من مجال دون غلبة واضحة.";pl=["تقييم شامل عند فريق نمائي","علاج النطق والعلاج الوظيفي حسب نتيجة التقييم","تدخل سلوكي لعبي وتدريب الأهل"]}
+ return{t:t,d:d,lv:lv,pl:pl}}
+function profHtml(pr,D){
+ var h='<div class="note"><b>أقرب نمط: '+pr.t+'</b><br>'+pr.d+(pr.lv?'<br>'+pr.lv:'')+'<br><span class="sm">تقدير مبدئي من إجاباتك، ولا يحل محل التشخيص.</span></div><h3>قوة المؤشرات حسب المجال</h3>';
+ ["s","c","r","n"].forEach(function(k){if(!D[k][1])return;var v=pc(D[k]);h+='<div class="sm">'+DL[k]+': '+v+'٪</div><div class="bar"><i style="width:'+v+'%;background:var(--ac)"></i></div>'});
+ h+='<h3>خطة تدخل مقترحة للنقاش مع المختص</h3><ul>'+pr.pl.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul>';return h}
+var $=function(i){return document.getElementById(i)};
+function lines(t,d){return '<div class="card"><h3>'+t+'</h3><ul>'+d.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul></div>'}
+function fill(id,title,data){$(id).innerHTML='<h2>'+title+'</h2>'+data.map(function(g){return lines(g[0],g[1])}).join('')}
+fill("s-signs","العلامات المبكرة للتوحد",INFO);
+fill("s-care","كيف تتعامل مع الطفل",CARE);
+fill("s-tx","العلاج والتدخلات",TX);
+fill("s-doc","متى وكيف تطلب المساعدة",DOC);
+$("nav").innerHTML=TABS.map(function(t,i){return '<button data-t="'+t[0]+'"'+(i==0?' class="on"':'')+'>'+t[1]+'</button>'}).join('');
+$("nav").onclick=function(e){var t=e.target.dataset.t;if(!t)return;
+ [].forEach.call(document.querySelectorAll("nav button"),function(b){b.classList.toggle("on",b.dataset.t==t)});
+ [].forEach.call(document.querySelectorAll("section"),function(s){s.classList.toggle("on",s.id=="s-"+t)});
+ if(t=="rec")renderRec();window.scrollTo(0,0)};
+$("s-test").classList.add("on");
+
+$("start").onclick=function(){
+ var n=$("nm").value.trim(),a=parseFloat($("ag").value);
+ if(!n){$("err").textContent="اكتب اسم الطفل.";return}
+ if(!(a>=1.5&&a<=12)){$("err").textContent="أدخل عمراً بين 1.5 و12 سنة.";return}
+ $("err").textContent="";
+ bandIdx=a<3?0:(a<6?1:2);cur={name:n,age:a};ans=[];
+ $("form").style.display="none";$("res").style.display="none";
+ drawQ()};
+function drawQ(){
+ var b=Q[bandIdx],h='<h2>أسئلة للفئة '+b[0]+'</h2><p class="sm">أجب عن حال '+cur.name+' خلال الأشهر الأخيرة.</p>';
+ b[1].forEach(function(q,i){
+  h+='<div class="q"><p>'+(i+1)+'. '+q[0]+'</p><div class="opts" data-q="'+i+'">'+OPT.map(function(o,k){return '<button data-k="'+k+'"'+(ans[i]===k?' class="on"':'')+'>'+o+'</button>'}).join('')+'</div></div>'});
+ h+='<p id="e2" class="sm" style="color:var(--warn)"></p><button class="btn" id="fin">اعرض النتيجة</button> <button class="btn g" id="back">رجوع</button>';
+ $("qs").innerHTML=h;$("qs").style.display="block";
+ $("fin").onclick=finish;
+ $("back").onclick=function(){$("qs").style.display="none";$("form").style.display="block"}}
+$("qs").onclick=function(e){var k=e.target.dataset.k;if(k===undefined)return;
+ var i=+e.target.parentNode.dataset.q;ans[i]=+k;
+ [].forEach.call(e.target.parentNode.children,function(c){c.classList.toggle("on",c===e.target)})};
+function finish(){
+ var qs=Q[bandIdx][1],s=0,flag=[],D={s:[0,0],c:[0,0],r:[0,0],n:[0,0]};
+ for(var i=0;i<qs.length;i++){if(ans[i]===undefined){$("e2").textContent="أجب عن جميع الأسئلة ("+(i+1)+" لم يُجب).";return}
+  var c=qs[i][1]?2-ans[i]:ans[i];s+=c;var d=DOM[bandIdx][i];D[d][0]+=c;D[d][1]+=2;if(c==2)flag.push(qs[i][0])}
+ var p=Math.round(100*s/(2*qs.length)),lv,col,msg;
+ if(p<25){lv="مؤشرات منخفضة";col="var(--ok)";msg="لم تظهر مؤشرات كثيرة. تابع نمو الطفل، وراجع الطبيب إن ظهرت لديك مخاوف جديدة."}
+ else if(p<50){lv="مؤشرات متوسطة";col="var(--mid)";msg="ظهرت بعض المؤشرات. يفضل عرض الطفل على طبيب الأطفال وإجراء فحص السمع والنمو، وإعادة الاستبيان بعد شهرين."}
+ else{lv="مؤشرات مرتفعة";col="var(--warn)";msg="ظهرت مؤشرات كثيرة. يُنصح بحجز تقييم عند طبيب أطفال نمائي أو طبيب نفسي للأطفال في أقرب وقت، فالتدخل المبكر مفيد جداً."}
+ var pr=profile(p,D);cur.p=p;cur.lv=lv;cur.date=new Date().toLocaleDateString("ar");
+ saveRec();
+ var h='<div class="card"><h2>نتيجة '+cur.name+' ('+cur.age+' سنة)</h2><div style="font-weight:800;font-size:1.3rem;color:'+col+'">'+lv+' ('+p+'٪)</div><div class="bar"><i style="width:'+p+'%;background:'+col+'"></i></div><p>'+msg+'</p>';
+ h+=profHtml(pr,D);if(flag.length)h+='<h3>أبرز ما لوحظ</h3><ul>'+flag.map(function(f){return '<li>'+f+'</li>'}).join('')+'</ul>';
+ h+='<p class="sm">النتيجة لا تُعد تشخيصاً. انظر تبويبي «التعامل مع الطفل» و«العلاج والتدخلات» للإرشادات، وتبويب «متى أراجع الطبيب» للخطوات.</p><button class="btn" id="again">فحص جديد</button></div>';
+ $("qs").style.display="none";$("res").innerHTML=h;$("res").style.display="block";
+ $("again").onclick=function(){$("res").style.display="none";$("form").style.display="block";$("nm").value="";$("ag").value=""};
+ window.scrollTo(0,0)}
+
+var REC=[];
+try{REC=JSON.parse(localStorage.getItem("aut_rec")||"[]")}catch(e){REC=[]}
+function saveRec(){REC.unshift({name:cur.name,age:cur.age,p:cur.p,lv:cur.lv,date:cur.date});
+ try{localStorage.setItem("aut_rec",JSON.stringify(REC))}catch(e){}}
+function renderRec(){
+ $("list").innerHTML=REC.length?REC.map(function(r,i){return '<div class="rec"><div><b>'+esc(r.name)+'</b> ('+r.age+' سنة)<br><span class="sm">'+r.date+'</span></div><div><span class="tag">'+r.lv+' '+r.p+'٪</span> <button class="btn g" style="margin:0;padding:4px 10px" data-d="'+i+'">حذف</button></div></div>'}).join(''):'<p class="sm">لا توجد فحوصات محفوظة بعد. ابدأ من تبويب «الفحص».</p>'}
+function esc(s){return s.replace(/[&<>]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;"}[c]})}
+$("list").onclick=function(e){var d=e.target.dataset.d;if(d===undefined)return;
+ REC.splice(+d,1);try{localStorage.setItem("aut_rec",JSON.stringify(REC))}catch(x){}renderRec()};
+</script>
+</body>
+</html>
